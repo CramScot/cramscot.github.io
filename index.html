@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CramScot | SQA &amp; QS Past Papers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="CramScot Crest" class="nav-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="logo-fallback" style="display:none;">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">CramScot</span>
+          <span class="brand-sub">cramscot.github.io</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="papers.html?level=nat5" class="nav-pill">Nat 5</a>
+        <a href="papers.html?level=higher" class="nav-pill">Higher</a>
+        <a href="papers.html?level=advh" class="nav-pill">Adv H</a>
+        <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Mode">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+
+    <!-- Top Bento Hero Grid -->
+    <section class="bento-hero">
+      <div class="bento-card hero-main">
+        <div class="top-meta">
+          <span class="gold-pill">★ 2026 Papers and Boundaries are out!</span>
+          <span class="mono-tag">QS ARCHIVE</span>
+        </div>
+
+        <h1>Free <span class="gold-text">SQA / QS</span> Past Papers &amp; Marking Schemes.</h1>
+        <p class="hero-desc">Revision without the wasted time. Instant papers, split-screen marking schemes, and grade boundaries for National 5, Higher &amp; Advanced Higher.</p>
+
+        <!-- Keyboard-Navigable Search Bar -->
+        <div class="search-wrapper">
+          <input type="text" id="subjectSearch" placeholder="Search 67 subjects (e.g. Higher Maths, Nat 5 Biology)..." autocomplete="off" />
+          <kbd class="kbd-hint">/</kbd>
+          <div id="searchResults" class="search-dropdown hidden"></div>
+        </div>
+
+        <div class="quick-levels">
+          <a href="papers.html?level=nat5" class="level-chip">National 5 →</a>
+          <a href="papers.html?level=higher" class="level-chip">Higher →</a>
+          <a href="papers.html?level=advh" class="level-chip">Advanced Higher →</a>
+        </div>
+      </div>
+
+      <!-- Right Column: Exam Countdown & Pinned Subjects -->
+      <div class="bento-side-stack">
+        <div class="bento-card countdown-card">
+          <div class="card-kicker">⏳ 2027 SQA/QS EXAM DIET</div>
+          <div class="countdown-display">
+            <div class="time-block"><span id="cd-days">122</span><small>DAYS</small></div>
+            <span class="time-sep">:</span>
+            <div class="time-block"><span id="cd-hours">00</span><small>HRS</small></div>
+            <span class="time-sep">:</span>
+            <div class="time-block"><span id="cd-mins">00</span><small>MIN</small></div>
+          </div>
+          <p class="card-note">Starts late April 2027 • Lock in now.</p>
+        </div>
+
+        <div class="bento-card pinned-card">
+          <div class="card-kicker">📌 Your Pinned Subjects</div>
+          <div id="pinnedList" class="pinned-list">
+            <p class="empty-pin">Star any subject on the browse page to pin it here for 1-click access.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Second Bento Row: Live Stats & Grade Calculator -->
+    <section class="bento-tools">
+      <div class="bento-card stats-bento">
+        <div class="card-kicker">📚 Archive Coverage</div>
+        <div class="stat-row">
+          <div>
+            <span class="stat-num">67</span>
+            <span class="stat-lbl">Subjects</span>
+          </div>
+          <div>
+            <span class="stat-num">1,539</span>
+            <span class="stat-lbl">Papers &amp; Schemes</span>
+          </div>
+          <div>
+            <span class="stat-num" id="visitCount">—</span>
+            <span class="stat-lbl">Total Visits</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card calc-bento">
+        <div class="card-kicker">🎯 Quick Grade Checker</div>
+        <div class="calc-inputs">
+          <input type="number" id="userScore" placeholder="Your marks" min="0" />
+          <span>/</span>
+          <input type="number" id="maxScore" placeholder="Max marks" min="1" />
+          <div class="grade-badge" id="gradeResult">—</div>
+        </div>
+        <p class="card-note">Standard boundaries: 70%+ A • 60%+ B • 50%+ C</p>
+      </div>
+    </section>
+
+    <!-- Student Reviews Marquee -->
+    <section class="reviews-section">
+      <div class="section-header-row">
+        <h2 class="sub-heading" style="margin:0;">Student Reviews</h2>
+        <button id="openReviewModal" class="btn-gold-sm">+ Post a Review</button>
+      </div>
+
+      <div class="marquee">
+        <div class="marquee-track"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Grid: Patch Notes & FAQ -->
+    <section class="bento-bottom">
+      <div class="bento-card">
+        <h2 class="sub-heading">Patch Notes</h2>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <span class="date-pill">26 Dec 2026</span>
+            <h4>CramScot Beta Launch</h4>
+            <p>Launched 67 core subjects across Nat 5, Higher &amp; Adv H with Split-Screen View, Exam Timer, and Scratchpad.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bento-card">
+        <h2 class="sub-heading">FAQ</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Who built CramScot?</summary>
+            <p>Built by an S5 student tired of clunky, slow exam portals. Designed to be the fastest way to revise on mobile and laptop.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is everything 100% free?</summary>
+            <p>Always. No subscriptions, no paywalled marking schemes, and no annoying popups.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I request a missing paper?</summary>
+            <p>DM me on TikTok. Follow <strong>@cramscot</strong> or say it in the review box above.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>CramScot is an independent student project and is not affiliated with SQA / Qualifications Scotland.</p>
+    <p class="footer-links">Follow <strong>@cramscot</strong> on TikTok • Hosted on GitHub Pages</p>
+  </footer>
+
+  <!-- Review Modal -->
+  <div id="reviewModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Post a Review</h3>
+      <div style="display: flex; gap: 0.55rem;">
+        <input type="text" id="reviewerName" placeholder="Your name (e.g. Callum)" style="flex: 1;" />
+        <select id="reviewerYear" style="background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text); padding: 0.75rem; border-radius: 11px; outline: none;">
+          <option value="">Year (Optional)</option>
+          <option value="S4">S4</option>
+          <option value="S5">S5</option>
+          <option value="S6">S6</option>
+          <option value="Freshman">Uni / Freshman</option>
+        </select>
+      </div>
+
+      <div id="starPicker" style="display: flex; align-items: center; gap: 0.35rem; font-size: 1.5rem; cursor: pointer; user-select: none;">
+        <span data-star="1" style="color: var(--accent);">★</span>
+        <span data-star="2" style="color: var(--accent);">★</span>
+        <span data-star="3" style="color: var(--accent);">★</span>
+        <span data-star="4" style="color: var(--accent);">★</span>
+        <span data-star="5" style="color: var(--accent);">★</span>
+        <span id="starLabel" class="mono-tag" style="margin-left: 0.4rem;">5 / 5</span>
+      </div>
+
+      <textarea id="reviewerText" rows="3" placeholder="Pour your heart out."></textarea>
+      <div class="modal-actions">
+        <button id="closeModal" class="btn-outline">Cancel</button>
+        <button id="submitReview" class="btn-gold">Post Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

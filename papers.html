@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Subjects | CramScot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="CramScot Crest" class="nav-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="logo-fallback" style="display:none;">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">CramScot</span>
+          <span class="brand-sub">cramscot.github.io</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="papers.html?level=nat5" class="nav-pill" data-level="nat5">Nat 5</a>
+        <a href="papers.html?level=higher" class="nav-pill" data-level="higher">Higher</a>
+        <a href="papers.html?level=advh" class="nav-pill" data-level="advh">Adv H</a>
+        <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Mode">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+    <div class="browse-header">
+      <div>
+        <span class="gold-pill">SQA / QS Archive</span>
+        <h1 id="pageHeading" style="margin-top: 0.5rem;">All Past Papers</h1>
+      </div>
+      <div class="search-wrapper" style="margin: 0; width: 100%; max-width: 360px;">
+        <input type="text" id="filterInput" placeholder="Filter subjects..." />
+      </div>
+    </div>
+
+    <div id="subjectsGrid" class="subjects-bento-grid"></div>
+  </main>
+
+  <footer class="footer">
+    <p>CramScot is not affiliated with SQA / Qualifications Scotland.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

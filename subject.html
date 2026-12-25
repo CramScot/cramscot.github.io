@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subject Past Papers | CramScot</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png" type="image/png">
+
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="CramScot Crest" class="nav-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <div class="logo-fallback" style="display:none;">CS</div>
+        <div class="brand-text">
+          <span class="brand-name">CramScot</span>
+          <span class="brand-sub">cramscot.github.io</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="papers.html?level=nat5" class="nav-pill">Nat 5</a>
+        <a href="papers.html?level=higher" class="nav-pill">Higher</a>
+        <a href="papers.html?level=advh" class="nav-pill">Adv H</a>
+        <button id="themeToggle" class="icon-btn" title="Toggle Light/Dark Mode">☀️</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="dashboard-wrapper">
+
+    <!-- Subject Header Bento Card -->
+    <section class="bento-card subject-hero-card">
+      <div class="subject-hero-top">
+        <div>
+          <a href="papers.html" id="backLink" class="back-crumb">← Back to Subjects</a>
+          <div class="top-meta" style="margin-top: 0.6rem; margin-bottom: 0.4rem;">
+            <span id="subjLevelBadge" class="search-tag">Higher</span>
+            <span id="subjFormatBadge" class="mono-tag">SQA / Qualifications Scotland</span>
+          </div>
+          <h1 id="subjTitle">Mathematics</h1>
+        </div>
+
+        <div class="subject-actions">
+          <button id="subjPinBtn" class="btn-outline">☆ Pin Subject</button>
+          <button id="shareSubjBtn" class="btn-gold">➦ Share</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar for Completed Papers -->
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Your Revision Progress</span>
+          <span id="progressText" class="mono-tag">0 / 12 Years Completed (0%)</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progressBarFill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Built-in Split-Screen PDF Viewer + Exam Timer + Scratchpad -->
+    <section id="splitViewerSection" class="bento-card split-viewer hidden">
+      <div class="split-header">
+        <div class="split-title-group">
+          <span class="gold-pill" id="viewerYearTag">2026 PAPER</span>
+          <h3 id="viewerTitle">Question Paper &amp; Marking Scheme</h3>
+        </div>
+        <div class="split-controls">
+          <button id="toggleScratchpadBtn" class="btn-outline">📝 Scratchpad</button>
+          <button id="toggleSchemeBtn" class="btn-outline">Hide Marking Scheme</button>
+          <button id="closeViewerBtn" class="btn-gold">✕ Close Viewer</button>
+        </div>
+      </div>
+
+      <!-- Exam Countdown Timer Toolbar -->
+      <div class="timer-bar">
+        <span class="mono-tag" style="color: var(--accent);">⏱ Exam Timer:</span>
+        <span id="examTimerDisplay" class="timer-readout">01:30:00</span>
+        <div class="timer-presets">
+          <button class="split-btn timer-preset" data-mins="60">1h</button>
+          <button class="split-btn timer-preset" data-mins="90">1h 30m</button>
+          <button class="split-btn timer-preset" data-mins="120">2h</button>
+          <button class="split-btn timer-preset" data-mins="150">2h 30m</button>
+        </div>
+        <div class="timer-actions">
+          <button id="timerStartPauseBtn" class="btn-gold-sm">▶ Start</button>
+          <button id="timerResetBtn" class="btn-outline" style="padding: 0.35rem 0.7rem; font-size: 0.8rem;">Reset</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Answer Scratchpad (Auto-saves per subject/year) -->
+      <div id="scratchpadBox" class="scratchpad-box hidden">
+        <div class="scratchpad-header">
+          <span class="mono-tag">📝 Quick Answer &amp; Scratchpad</span>
+          <button id="clearScratchpadBtn" class="back-crumb" style="background:none; border:none; cursor:pointer;">Clear Notes</button>
+        </div>
+        <textarea id="scratchpadInput" rows="3" placeholder="Jot down Paper 1 MCQ answers (e.g. 1. B, 2. D, 3. A...) or questions to revisit before checking the marking scheme..."></textarea>
+      </div>
+
+      <div id="splitFrames" class="split-frames">
+        <div class="pdf-pane">
+          <div class="pane-label" id="qpPaneLabel">📄 Question Paper</div>
+          <iframe id="qpFrame" src="" title="Question Paper PDF"></iframe>
+        </div>
+        <div class="pdf-pane" id="msPane">
+          <div class="pane-label" id="msPaneLabel">✅ Marking Scheme</div>
+          <iframe id="msFrame" src="" title="Marking Scheme PDF"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Layout: Past Papers List + Grade Boundaries -->
+    <section class="subject-main-grid">
+
+      <!-- Past Papers Table -->
+      <div class="bento-card">
+        <div class="section-header-row" style="padding: 0 0 1rem 0;">
+          <h2 class="sub-heading" style="margin:0;">Past Papers &amp; Marking Schemes</h2>
+          <span class="mono-tag">2026 – 2014</span>
+        </div>
+
+        <div class="papers-table-wrap">
+          <table class="papers-table">
+            <thead>
+              <tr>
+                <th>Done</th>
+                <th>Year</th>
+                <th>Documents</th>
+                <th>Split View</th>
+              </tr>
+            </thead>
+            <tbody id="papersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Grade Boundaries Card -->
+      <div class="bento-card">
+        <h2 class="sub-heading">Grade Boundaries</h2>
+        <p class="card-note" style="margin-bottom: 1rem;">Official SQA/QS percentage cutoffs for this subject.</p>
+
+        <table class="papers-table boundaries-table">
+          <thead>
+            <tr>
+              <th>Year</th>
+              <th>A</th>
+              <th>B</th>
+              <th>C</th>
+            </tr>
+          </thead>
+          <tbody id="boundariesTableBody"></tbody>
+        </table>
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>CramScot is an independent student project and is not affiliated with SQA / Qualifications Scotland.</p>
+	<p></p>
+	<p>Archive of SQA/QS Past Papers and Study Resources
+ScotPapers provides these materials strictly for non-commercial, educational purposes.
+</p>
+<p>
+All original content is created by and remains the property of Qualifications Scotland;</p>
+<p>
+QS neither endorses nor promotes this reproduction.
+<br>
+Copyright © Qualifications Scotland.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
