@@ -179,20 +179,26 @@ if (cdDays) {
   setInterval(updateCountdown, 60000);
 }
 
-// 2b. Persistent Visit Counter
+// 2b. Persistent Visit Counter (Abacus API)
 const visitEl = document.getElementById("visitCount");
 if (visitEl) {
-  fetch("https://counterapi.dev/v1/cramscot/visits/up")
+  const isLive = window.location.hostname === "cramscot.github.io";
+  const alreadyCounted = sessionStorage.getItem("cramscot-counted");
+  const endpoint = (isLive && !alreadyCounted) ? "/hit/" : "/get/";
+
+  fetch("https://abacus." + "jasoncameron.dev" + endpoint + "cramscot.github.io/live-visits")
     .then(res => res.json())
     .then(data => {
-      visitEl.textContent = (data.count || 1).toLocaleString();
+      if (isLive) sessionStorage.setItem("cramscot-counted", "1");
+      visitEl.textContent = Number(data.value || 0).toLocaleString();
     })
     .catch(() => {
-      const localVisits = Number(localStorage.getItem("cramscot-visits") || 124) + 1;
-      localStorage.setItem("cramscot-visits", String(localVisits));
-      visitEl.textContent = localVisits.toLocaleString();
+      visitEl.textContent = "—";
     });
 }
+
+
+
 
 // 3. Quick Grade Percentage Calculator
 const userScore = document.getElementById("userScore");
