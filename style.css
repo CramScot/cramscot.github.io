@@ -1159,3 +1159,42 @@ h1, h2, h3, h4, .brand-name {
   flex-direction: column;
   gap: 0.4rem;
 }
+
+/* Custom Alert Dialog (Matches .modal-content) */
+.custom-alert {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-hover);
+  border-radius: 20px;
+  padding: 1.65rem;
+  width: 90%;
+  max-width: 400px;
+  margin: auto;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  font-family: inherit;
+}
+
+.custom-alert[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.custom-alert::backdrop {
+  background: rgba(10, 16, 20, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.custom-alert h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.custom-alert p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}

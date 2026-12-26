@@ -44,6 +44,18 @@ function toFileSubject(name) {
   return map[name] || name.replace(/\s+/g, "_");
 }
 
+// Helper function to replace native alert()
+function showCustomAlert(title, message) {
+  const alertModal = document.getElementById("customAlert");
+  document.getElementById("alertTitle").textContent = title;
+  document.getElementById("alertMessage").textContent = message;
+  alertModal.showModal();
+}
+
+document.getElementById("closeAlertBtn")?.addEventListener("click", () => {
+  document.getElementById("customAlert").close();
+});
+
 function createDefaultYears(id, level, levelCode, fileSubject, isTwoPaper, extraCfg, isGeo) {
   const repo = level === "nat5" ? "cramscot-nat5" : (level === "higher" ? "cramscot-higher" : "cramscot-advh");
   const base = `https://${GITHUB_USER}.github.io/${repo}/${levelCode}_${fileSubject}`;
@@ -442,7 +454,7 @@ openReviewBtn?.addEventListener("click", () => {
   const lastPost = Number(localStorage.getItem("cramscot-last-review") || 0);
   const minsLeft = Math.ceil((3600000 - (Date.now() - lastPost)) / 60000);
   if (minsLeft > 0) {
-    alert(`Slow down! You can drop another review in ${minsLeft} minute(s).`);
+    showCustomAlert("Cooldown Active", `Slow down! You can drop another review in ${minsLeft} minute(s).`);
     return;
   }
   updateStarPicker(5);
@@ -457,7 +469,7 @@ submitReviewBtn?.addEventListener("click", async () => {
   const textVal = document.getElementById("reviewerText").value.trim();
 
   if (!nameVal || !textVal) {
-    alert("Please enter your name and a short review!");
+    showCustomAlert("Missing Details", "Please enter your name and a short review!");
     return;
   }
 
@@ -476,7 +488,7 @@ submitReviewBtn?.addEventListener("click", async () => {
   document.getElementById("reviewerYear").value = "";
   document.getElementById("reviewerText").value = "";
   modal.classList.add("hidden");
-  alert("Submitted! Once approved, it'll appear on the main page.");
+  showCustomAlert("Review Submitted", "Submitted! Once approved, it'll appear on the main page.");
 });
 
 // 8. Subject Detail Page, Split Viewer, Exam Timer & Scratchpad (subject.html)

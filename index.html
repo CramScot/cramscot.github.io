@@ -2,21 +2,30 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="Resx2KMvuxXjrQiQKYQ3FtqgB9sLReB8VdoI2MNJqiw" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CramScot | SQA &amp; QS Past Papers</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
   <link rel="icon" href="logo.png" type="image/png">
+
 </head>
 <body>
+	<dialog id="customAlert" class="custom-alert">
+  <h3 id="alertTitle"></h3>
+  <p id="alertMessage"></p>
+  <div class="modal-actions">
+    <button id="closeAlertBtn" class="btn-gold">OK</button>
+  </div>
+</dialog>
+
 
   <!-- Floating Glass Navbar -->
   <header class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="brand">
+      <a href="./" class="brand">
         <img src="logo.png" alt="CramScot Crest" class="nav-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
         <div class="logo-fallback" style="display:none;">CS</div>
         <div class="brand-text">
@@ -41,7 +50,7 @@
       <div class="bento-card hero-main">
         <div class="top-meta">
           <span class="gold-pill">★ 2026 Papers and Boundaries are out!</span>
-          <span class="mono-tag">QS ARCHIVE</span>
+          <span class="mono-tag">QS Archive</span>
         </div>
 
         <h1>Free <span class="gold-text">SQA / QS</span> Past Papers &amp; Marking Schemes.</h1>
@@ -64,7 +73,7 @@
       <!-- Right Column: Exam Countdown & Pinned Subjects -->
       <div class="bento-side-stack">
         <div class="bento-card countdown-card">
-          <div class="card-kicker">⏳ 2027 SQA/QS EXAM DIET</div>
+          <div class="card-kicker">⏳ 2027 SQA/QS Exam Diet</div>
           <div class="countdown-display">
             <div class="time-block"><span id="cd-days">122</span><small>DAYS</small></div>
             <span class="time-sep">:</span>
@@ -172,13 +181,13 @@
     <div class="modal-content">
       <h3>Post a Review</h3>
       <div style="display: flex; gap: 0.55rem;">
-        <input type="text" id="reviewerName" placeholder="Your name (e.g. Callum)" style="flex: 1;" />
+        <input type="text" id="reviewerName" placeholder="Your name (or 'Anomynous')" style="flex: 1;" />
         <select id="reviewerYear" style="background: var(--surface-elevated); border: 1px solid var(--border); color: var(--text); padding: 0.75rem; border-radius: 11px; outline: none;">
           <option value="">Year (Optional)</option>
           <option value="S4">S4</option>
           <option value="S5">S5</option>
           <option value="S6">S6</option>
-          <option value="Freshman">Uni / Freshman</option>
+          <option value="Freshman">Freshman</option>
         </select>
       </div>
 
