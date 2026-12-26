@@ -21,7 +21,8 @@ const EXTRA_CONFIG = {
   "n5-geography":             { label: "OS Map",     suffix: "Map" },
   "h-geography":              { label: "OS Map",     suffix: "Map" },
   "ah-geography":             { label: "OS Map",     suffix: "Map" },
-  "h-photography":			  { label: "Supplement",  suffix: "Supplement" }
+  "h-photography":			  { label: "Supplement",  suffix: "Supplement" },
+  "h-english":				  { label: "RUAE Passage", suffix: "Text1" }
 };
 
 const GEO_TWO_MAP_YEARS = new Set([2026, 2025, 2024, 2023, 2022, 2019, 2018]);
@@ -38,12 +39,12 @@ function toFileSubject(name) {
     "Human Biology": "Human_Bio",
     "Modern Studies": "Mody",
     "Music Technology": "Music_Tech",
-    "Mathematics": "Maths"
+	"Mathematics": "Maths"
   };
   return map[name] || name.replace(/\s+/g, "_");
 }
 
-function createDefaultYears(level, levelCode, fileSubject, isTwoPaper, extraCfg, isGeo) {
+function createDefaultYears(id, level, levelCode, fileSubject, isTwoPaper, extraCfg, isGeo) {
   const repo = level === "nat5" ? "cramscot-nat5" : (level === "higher" ? "cramscot-higher" : "cramscot-advh");
   const base = `https://${GITHUB_USER}.github.io/${repo}/${levelCode}_${fileSubject}`;
 
@@ -63,9 +64,10 @@ function createDefaultYears(level, levelCode, fileSubject, isTwoPaper, extraCfg,
     }
 
     if (isTwoPaper) {
+      const p1Suffix = id === "h-english" ? "Questions1" : "Paper1";
       return {
         year: yr, twoPaper: true,
-        p1qp: `${base}_${yr}_Paper1.pdf`, p1ms: `${base}_${yr}_Marking1.pdf`,
+        p1qp: `${base}_${yr}_${p1Suffix}.pdf`, p1ms: `${base}_${yr}_Marking1.pdf`,
         p2qp: `${base}_${yr}_Paper2.pdf`, p2ms: `${base}_${yr}_Marking2.pdf`,
         extras, a: "70%", b: "60%", c: "50%"
       };
@@ -77,6 +79,7 @@ function createDefaultYears(level, levelCode, fileSubject, isTwoPaper, extraCfg,
     };
   });
 }
+
 
 const SUBJECT_LISTS = {
   nat5: [
@@ -129,10 +132,11 @@ for (const [level, names] of Object.entries(SUBJECT_LISTS)) {
       level,
       levelLabel: label,
       isTwoPaper,
-      years: createDefaultYears(level, levelCode, fileSubject, isTwoPaper, extraCfg, name === "Geography")
+      years: createDefaultYears(id, level, levelCode, fileSubject, isTwoPaper, extraCfg, name === "Geography")
     });
   });
 }
+
 
 // 1. Light / Dark Mode Toggle
 const themeBtn = document.getElementById("themeToggle");
