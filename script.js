@@ -30,14 +30,14 @@ function toFileSubject(name) {
   const map = {
     "Applications of Maths": "Apps",
     "Classical Studies": "Classical_Studies",
-    "Computing Science": "Computing_Science",
-    "Design and Manufacture": "Design_and_Manufacture",
-    "Engineering Science": "Engineering_Science",
-    "Graphic Communication": "Graphic_Communication",
-    "Health and Food Tech": "Health_and_Food_Tech",
-    "Human Biology": "Human_Biology",
-    "Modern Studies": "Modern_Studies",
-    "Music Technology": "Music_Technology"
+    "Computing Science": "Computing",
+    "Design and Manufacture": "D&M",
+    "Engineering Science": "Engineering",
+    "Graphic Communication": "Graphics",
+    "Health and Food Tech": "Food_Tech",
+    "Human Biology": "Human_Bio",
+    "Modern Studies": "Mody",
+    "Music Technology": "Music_Tech"
   };
   return map[name] || name.replace(/\s+/g, "_");
 }
