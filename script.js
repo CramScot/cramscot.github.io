@@ -37,7 +37,8 @@ function toFileSubject(name) {
     "Health and Food Tech": "Food_Tech",
     "Human Biology": "Human_Bio",
     "Modern Studies": "Mody",
-    "Music Technology": "Music_Tech"
+    "Music Technology": "Music_Tech",
+    "Mathematics": "Maths"
   };
   return map[name] || name.replace(/\s+/g, "_");
 }
