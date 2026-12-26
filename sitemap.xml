@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://cramscot.github.io/</loc>
+       <lastmod>2026-12-26T16:22:30+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://cramscot.github.io/papers.html?level=nat5</loc>
+       <lastmod>2026-12-26T16:22:28+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://cramscot.github.io/papers.html?level=higher</loc>
+       <lastmod>2026-12-26T16:22:28+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://cramscot.github.io/papers.html?level=advh</loc>
+       <lastmod>2026-12-26T16:22:28+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+</urlset>
