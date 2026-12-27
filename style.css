@@ -565,7 +565,7 @@ h1, h2, h3, h4, .brand-name {
 .marquee-track {
   display: inline-flex;
   gap: 1rem;
-  animation: scrollMarquee 32s linear infinite;
+  animation: scrollMarquee 20s linear infinite;
 }
 
 
